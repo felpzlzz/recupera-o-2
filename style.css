@@ -1,0 +1,405 @@
+/* Reset e Box Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Design Tokens e Variáveis Globais */
+:root {
+    /* Paleta da página: verde, branco e preto (para os detalhes) */
+    --cor-verde: #cc0000;
+    --cor-branca: #ffffff;
+    --cor-preta: #141414;
+
+    /* Cor de alerta das mensagens de erro */
+    --cor-erro: #cc0000;
+
+    /* Neutros de texto e fundo */
+    --cor-texto: #262626;
+    --cor-texto-suave: #666666;
+    --cor-fundo-suave: #f5f5f5;
+
+    --espaco-p: 8px;
+    --espaco-m: 16px;
+    --espaco-g: 32px;
+    --borda-suave: 8px;
+    --borda-arredondada: 50px;
+    --fonte-principal: 'Arial', sans-serif;
+    --sombra-padrao: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --transicao-rapida: 0.3s ease;
+}
+
+/* Estilos Base */
+body {
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+    padding: var(--espaco-m) var(--espaco-g);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: var(--espaco-m);
+}
+
+header h1 {
+    color: var(--cor-branca);
+    font-size: calc(1.5rem + 1vw);
+    text-transform: uppercase;
+}
+
+.marca p {
+    opacity: 0.9;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-p);
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cor-branca);
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all var(--transicao-rapida);
+}
+
+nav a:hover {
+    color: var(--cor-preta);
+}
+
+/* Área Principal e Seções */
+main {
+    width: calc(100% - var(--espaco-g) * 2);
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+section {
+    margin-bottom: calc(var(--espaco-g) * 2);
+}
+
+h2 {
+    color: var(--cor-verde);
+    border-bottom: 3px solid var(--cor-preta);
+    padding-bottom: 10px;
+    margin-bottom: var(--espaco-m);
+    text-transform: uppercase;
+}
+
+.destaque {
+    margin-bottom: var(--espaco-g);
+    font-size: 1.1rem;
+}
+
+/* Carrossel da seção INÍCIO */
+.carrossel {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-m);
+}
+
+.carrossel-janela {
+    flex: 1;
+    overflow: hidden;
+    border-radius: var(--borda-suave);
+    box-shadow: var(--sombra-padrao);
+}
+
+.carrossel-pista {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carrossel-imagem {
+    flex: 0 0 100%;
+    min-width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.carrossel-seta {
+    background-color: var(--cor-preta);
+    color: var(--cor-branca);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--borda-arredondada);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all var(--transicao-rapida);
+}
+
+.carrossel-seta:hover {
+    transform: scale(1.1);
+}
+
+/* Linha do tempo da seção CONQUISTAS */
+.linha-do-tempo {
+    border-left: 4px solid var(--cor-preta);
+    padding-left: var(--espaco-g);
+    margin-left: var(--espaco-p);
+}
+
+.marco {
+    position: relative;
+    margin-bottom: var(--espaco-g);
+}
+
+.marco::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--espaco-g) * -1 - 12px);
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--cor-preta);
+}
+
+.marco-ano {
+    display: inline-block;
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+    padding: 2px 12px;
+    border-radius: var(--borda-arredondada);
+    font-weight: bold;
+    margin-bottom: var(--espaco-p);
+}
+
+.marco h3 {
+    color: var(--cor-texto);
+    margin-bottom: 4px;
+}
+
+/* Seja Atleta */
+.botao-inscrever {
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+    border: none;
+    padding: 12px 32px;
+    border-radius: var(--borda-suave);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transicao-rapida);
+}
+
+.botao-inscrever:hover {
+    background-color: var(--cor-preta);
+}
+
+/* Modal de inscrição da seção SEJA ATLETA */
+#modal-atleta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--espaco-m);
+}
+
+/* Garante que o modal fique escondido enquanto tiver a classe .oculto,
+   mesmo com o display: flex definido acima. */
+#modal-atleta.oculto {
+    display: none;
+}
+
+.modal-caixa {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: var(--espaco-g);
+    background-color: var(--cor-branca);
+    border-radius: var(--borda-suave);
+    box-shadow: var(--sombra-padrao);
+}
+
+.modal-caixa h3 {
+    margin-bottom: var(--espaco-m);
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: var(--borda-arredondada);
+    background-color: var(--cor-preta);
+    color: var(--cor-branca);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all var(--transicao-rapida);
+}
+
+.modal-fechar:hover {
+    background-color: var(--cor-verde);
+}
+
+/* Formulário de inscrição dentro do modal */
+.formulario-inscricao label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.formulario-inscricao input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: var(--espaco-m);
+    border: 1px solid var(--cor-preta);
+    border-radius: 4px;
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+}
+
+.formulario-inscricao input:focus {
+    outline: none;
+    border-color: var(--cor-verde);
+}
+
+.botao-enviar {
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+    border: none;
+    padding: 12px 32px;
+    border-radius: var(--borda-suave);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transicao-rapida);
+}
+
+.botao-enviar:hover {
+    background-color: var(--cor-preta);
+}
+
+/* Mensagem de erro da inscrição: div oculta que aparece
+   ao clicar em ENVIAR com algum campo vazio. */
+#erro-inscricao {
+    margin-top: var(--espaco-m);
+    color: var(--cor-erro);
+    font-weight: bold;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Contato */
+.contato-grade {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-g);
+}
+
+.formulario-contato label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.formulario-contato input,
+.formulario-contato textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: var(--espaco-m);
+    border: 1px solid var(--cor-preta);
+    border-radius: 4px;
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+}
+
+.formulario-contato input:focus,
+.formulario-contato textarea:focus {
+    outline: none;
+    border-color: var(--cor-verde);
+}
+
+.formulario-contato button {
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+    border: none;
+    padding: 12px 32px;
+    border-radius: var(--borda-suave);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transicao-rapida);
+}
+
+.formulario-contato button:hover {
+    background-color: var(--cor-preta);
+}
+
+.mapa address {
+    font-style: normal;
+    margin-bottom: var(--espaco-m);
+    color: var(--cor-texto-suave);
+}
+
+.mapa iframe {
+    border: 2px solid var(--cor-preta);
+    border-radius: var(--borda-suave);
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    background-color: var(--cor-verde);
+    color: var(--cor-branca);
+}
+
+/* Media Queries - Desktop (768px+) */
+@media (min-width: 768px) {
+    :root {
+        --espaco-m: 24px;
+        --espaco-g: 48px;
+    }
+
+    header {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    nav ul {
+        flex-direction: row;
+        gap: var(--espaco-g);
+    }
+
+    .contato-grade {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .formulario-contato {
+        flex: 1;
+    }
+
+    .mapa {
+        flex: 1;
+    }
+}

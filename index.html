@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Associação de Karatê Paulista</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="marca">
+            <h1>Karatê Paulista</h1>
+            <p>O Dojô do Povo — a Arte das Mãos Vazias</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#conquistas">Conquistas</a></li>
+                <li><a href="#seja-atleta">Seja Atleta</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <h2>Início</h2>
+            <p class="destaque">
+                Bem-vindo ao site da Associação de Karatê Paulista. Aqui você acompanha
+                a história, as conquistas e tudo sobre o dojô da Liberdade.
+            </p>
+
+            <div class="carrossel">
+                
+                <div class="carrossel-janela">
+                    <div class="carrossel-pista">
+                        <img class="carrossel-imagem" src="https://arawaza.com.br/wp-content/uploads/2020/10/karate-douglas-arawaza-brasil.jpg" alt="Karateca treinando no dojô">
+                        <img class="carrossel-imagem" src="https://www.academiawb.com.br/wp-content/uploads/2019/06/modalidade-academia-6.jpg" alt="Turma de karatê durante uma aula no dojô">
+                        <img class="carrossel-imagem" src="https://kihonspor.com/_next/image?url=https%3A%2F%2Fapi.kihonspor.com%2Fuploads%2FChatGPT_Image_6_Haz_2026_19_26_20__2_.webp" alt="Karatecas disputando um kumite em um campeonato">
+                    </div>
+                </div>  
+            </div>
+        </section>
+
+        <section id="conquistas">
+            <h2>Conquistas</h2>
+            <p class="destaque">Os principais títulos que marcaram a história do dojô.</p>
+
+            <div class="linha-do-tempo">
+                <div class="marco">
+                    <span class="marco-ano">1960</span>
+                    <h3>Fundação do Clube</h3>
+                    <p>O primeiro dojô da Associação abre as portas em São Paulo.</p>
+                </div>
+
+                <div class="marco">
+                    <span class="marco-ano">1974</span>
+                    <h3>Campeonato Paulista de Karatê</h3>
+                    <p>O primeiro título estadual do clube, conquistado na modalidade kumite.</p>
+                </div>
+
+                <div class="marco">
+                    <span class="marco-ano">1989</span>
+                    <h3>Campeonato Brasileiro</h3>
+                    <p>O primeiro título nacional da Associação.</p>
+                </div>
+
+                <div class="marco">
+                    <span class="marco-ano">1996</span>
+                    <h3>Copa Brasil de Karatê</h3>
+                    <p>A primeira Copa Brasil de karatê conquistada pelo clube.</p>
+                </div>
+
+                <div class="marco">
+                    <span class="marco-ano">2009</span>
+                    <h3>Campeonato Mundial de Karatê</h3>
+                    <p>A primeira medalha de ouro mundial do clube, com um kata impecável.</p>
+                </div>
+
+                <div class="marco">
+                    <span class="marco-ano">2024</span>
+                    <h3>Campeonato Brasileiro</h3>
+                    <p>Mais um título brasileiro para a galeria de troféus.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="seja-atleta">
+            <h2>Seja Atleta</h2>
+            <p class="destaque">
+                Vista o kimono e treine com a gente! Torne-se atleta do clube e aproveite benefícios exclusivos.
+            </p>
+
+            <button class="botao-inscrever" type="button" onclick="abrirInscricao()">Inscrever-se</button>
+
+            <div id="modal-atleta" class="oculto">
+                <div class="modal-caixa">
+                    <button class="modal-fechar" type="button" onclick="fecharInscricao()" aria-label="Fechar inscrição">&times;</button>
+                    <h3>Inscrição de Atleta</h3>
+
+                    <form class="formulario-inscricao" onsubmit="event.preventDefault(); validarInscricao()">
+                        <label for="nome-atleta">Nome</label>
+                        <input type="text" id="nome-atleta" name="nome" placeholder="Seu nome">
+
+                        <label for="email-atleta">E-mail</label>
+                        <input type="email" id="email-atleta" name="email" placeholder="seu@email.com">
+
+                        <label for="telefone-atleta">Telefone</label>
+                        <input type="tel" id="telefone-atleta" name="telefone" placeholder="(00) 00000-0000">
+
+                        <button class="botao-enviar" type="submit">Enviar</button>
+
+                        <div id="erro-inscricao" class="oculto">
+                            Por favor, preencha todos os campos antes de enviar.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+
+            <div class="contato-grade">
+                <form class="formulario-contato" onsubmit="event.preventDefault()">
+                    <h3>Fale com o Dojô</h3>
+
+                    <label for="nome-contato">Nome</label>
+                    <input type="text" id="nome-contato" name="nome">
+
+                    <label for="email-contato">E-mail</label>
+                    <input type="email" id="email-contato" name="email">
+
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+
+                    <button type="submit">Enviar</button>
+                </form>
+
+                <div class="mapa">
+                    <h3>Nosso endereço</h3>
+                    <address>
+                        Dojô Central — Associação de Karatê Paulista<br>
+                        Rua Galvão Bueno, 111 - Liberdade<br>
+                        São Paulo - SP
+                    </address>
+                    <iframe
+                        src="https://maps.google.com/maps?q=Rua+Galvao+Bueno,+Sao+Paulo&amp;output=embed"
+                        title="Mapa do dojô na Liberdade"
+                        width="100%"
+                        height="350"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Associação de Karatê Paulista - Todos os direitos reservados.</small>
+    </footer>
+
+    <script>
+        // Carrossel da seção INÍCIO.
+        // Controla a foto que está sendo exibida (0, 1 ou 2).
+        let indiceCarrossel = 0;
+
+        // direcao: 1 passa para a próxima foto.
+        // Ao chegar na última foto, o carrossel deve voltar para a primeira.
+        function moverCarrossel(direcao) {
+
+            const slides = document.querySelectorAll('.slide-carrossel');
+            if (slides.length === 0) return;
+
+            slides[indiceCarrossel].classList.remove('ativo');
+            indiceCarrossel += direcao;
+
+            if (indiceCarrossel >= slides.length) {
+            indiceCarrossel = 0;
+            } else if (indiceCarrossel < 0) {
+            indiceCarrossel = slides.length - 1;
+        }
+
+            slides[indiceCarrossel].classList.add('ativo');
+
+          
+        } 
+
+        // O carrossel troca de foto sozinho a cada 3 segundos.
+        setInterval(moverCarrossel, 3000, 1);
+
+        // Modal de inscrição da seção SEJA ATLETA.
+        // Ao clicar em INSCREVER-SE, o modal deve aparecer ao centro da tela.
+        function abrirInscricao() {
+            const modal = document.getElementById('modal-atleta');
+      modal.style.display = 'flex';
+            // Implemente aqui a lógica para exibir o modal oculto (#modal-atleta) ao centro da tela.
+        }
+
+        // Botão de fechar (×) do modal de inscrição.
+        function fecharInscricao() {
+            const modal = document.getElementById('modal-atleta');
+      modal.style.display = 'none';
+            // Implemente aqui a lógica para ocultar o modal (#modal-atleta).
+        }
+
+        // Menu: rolagem suave até a seção correspondente.
+        const itensMenu = document.querySelectorAll('nav a');
+
+    itensMenu.forEach(function (item) {
+      item.addEventListener('click', function (evento) {
+        evento.preventDefault();
+        const idSecao = item.getAttribute('href');
+        const secaoDestino = document.querySelector(idSecao);
+        
+        if (secaoDestino) {
+          secaoDestino.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
